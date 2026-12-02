@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayvan Sesleri Taslağı</title>
+<style>
+:root{
+  --page:#f6f5f8; --text:#1f1d24; --muted:#5d5a66; --line:#e3e1e8; --card:#fff; --accent:#5a45d6; --accentbg:#efeaff;
+  --warn:#8a5a00; --warnbg:#fff3d6; --ok:#1f7a4d; --okbg:#e5f5ec; --no:#a12a2a; --nobg:#fde8e8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --page:#16151a; --text:#ecebf0; --muted:#a8a5b2; --line:#2e2c35; --card:#1f1e25;
+    --accent:#b3a6ff; --accentbg:#2a2540; --warnbg:#3a2e10; --warn:#f3c96b; --okbg:#163626; --ok:#7fd8a8; --nobg:#3a1717; --no:#f2a0a0; }
+}
+:root[data-theme="dark"]{ --page:#16151a; --text:#ecebf0; --muted:#a8a5b2; --line:#2e2c35; --card:#1f1e25;
+  --accent:#b3a6ff; --accentbg:#2a2540; --warnbg:#3a2e10; --warn:#f3c96b; --okbg:#163626; --ok:#7fd8a8; --nobg:#3a1717; --no:#f2a0a0; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:20px;margin:0}
+.lead{color:var(--muted);max-width:760px;margin:0 0 18px}
+.taslak{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--warnbg);color:var(--warn);vertical-align:middle}
+.ilke{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 26px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.ilke b{display:block;margin-bottom:2px}
+.ilke p{margin:0;color:var(--muted);font-size:14.5px}
+.hayvan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.bas{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.bas .emoji{font-size:34px;line-height:1}
+.karakter{color:var(--muted);font-size:14.5px;margin:2px 0 12px}
+.cumle{font-size:14px;margin:0 0 12px;padding:8px 12px;border-radius:10px;background:var(--accentbg)}
+.izgara{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.taslakkutu{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.taslakkutu b{display:block;font-size:14.5px}
+.taslakkutu small{display:block;color:var(--muted);font-size:13px;margin:2px 0 8px;min-height:2.6em}
+audio{width:100%;height:36px}
+.not{font-size:12.5px;font-weight:700;display:inline-block;padding:1px 7px;border-radius:99px;margin-top:6px}
+.not.ok{background:var(--okbg);color:var(--ok)}
+.not.no{background:var(--nobg);color:var(--no)}
+.kapanis{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:26px}
+.kapanis ul{margin:6px 0 0;padding-left:20px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Altı hayvana ayrı ses <span class="taslak">TASLAK · yalnız analiz, uygulanmadı</span></h1>
+  <p class="lead">Hepsi bugünkü anlatıcının sesi. Her hayvan için önce bugünkü kayıt, sonra aynı sesle denenen üç yol var. Kulaklıkla dinlemenizi öneririz. Her taslakta hayvan önce kendini tanıtır, sonra hatırasını verir.</p>
+
+  <div class="ilke" role="note">
+    <div><b>A · Yalnız üretim ayarları</b><p>Ses aynı; hız, sakinlik ve ifade hayvana göre değişir. En doğal olanı, ama altı hayvan en az bu yolda ayrışıyor.</p></div>
+    <div><b>B · Bugünkü kayda ses işleme</b><p>Perde, tempo ve tını hayvana göre ayarlanır. Ayrışma belirgin, her cümlede tutarlı. <b>Önerimiz bu.</b></p></div>
+    <div><b>C · Yeni model ve duygu etiketleri</b><p>"Uykulu", "esner", "kıkırdar" gibi yönergeler. En canlı okuma bu, ama abartıya ve yanlış okumaya en açık yol da bu.</p></div>
+  </div>
+
+  <div id="liste"></div>
+
+  <div class="kapanis">
+    <b>Değişmeyenler</b>
+    <ul>
+      <li>Sorular, hikayeler, listeler ve yönergeler bugünkü anlatıcıda kalır. Her çocuk soruyu aynı sesten duyar (ölçüm standardı).</li>
+      <li>Hayvanın sesine geçecek olanlar yalnız onun kendi 13 cümlesi: tanıtma, tanışma, "Birlikte deneyelim!", bölüm sonları, hatıra, yol cümleleri, veda.</li>
+    </ul>
+    <p style="margin:10px 0 0">Ayrıntılı analiz ve sorular: <a href="https://github.com/fikricaglar/date/blob/main/docs/analiz/hayvan-sesleri.md">docs/analiz/hayvan-sesleri.md</a> (GitHub erişimi gerekir).</p>
+  </div>
+</div>
+<script>
+const HAYVANLAR = [
+  { id: "salyangoz", ad: "Damla Salyangoz", emoji: "🐌", karakter: "Acelesi yok, yumuşak, yağmuru seven sakin bir dost: yavaş, hafif kalın, yumuşak.",
+    cumle: "Ben Damla Salyangoz! Yağmuru çok severim. Bu yağmur damlası senin için!", notlar: { C: "" } },
+  { id: "sincap", ad: "Fındık Sincap", emoji: "🐿️", karakter: "Kıpır kıpır, meraklı: hızlı, belirgin ince, kısa bir kıkırtı.",
+    cumle: "Ben Fındık Sincap! Fındık toplamayı çok severim. Bu fındık senin için!", notlar: {} },
+  { id: "ahtapot", ad: "Pembiş Ahtapot", emoji: "🐙", karakter: "Neşeli, su altından gelen: hafif ince, sesin içinde suyu andıran hafif bir dalgalanma.",
+    cumle: "Ben Pembiş Ahtapot! Deniz kabuğu toplamayı çok severim. Bu deniz kabuğu senin için!", notlar: { C: "Adı “Tembiş” diye okundu" } },
+  { id: "yunus", ad: "Dalgacık Yunus", emoji: "🐬", karakter: "Parlak, şakacı: ince ve parlak, biraz hızlı.",
+    cumle: "Ben Dalgacık Yunus! Mercanlarla oynamayı çok severim. Bu mercan senin için!", notlar: { C: "Araya gülme sesi girdi" } },
+  { id: "koala", ad: "Pamuk Koala", emoji: "🐨", karakter: "Uykucu, tok, sarılmak isteyen: kalın, yavaş, yumuşak; arada küçük bir esneme.",
+    cumle: "Ben Pamuk Koala! Yaprak yemeyi çok severim. Bu yaprak senin için!", notlar: { C: "Esneme (“hımm”) bilerek" } },
+  { id: "ugurbocegi", ad: "Benek Uğur Böceği", emoji: "🐞", karakter: "Minicik, tatlı, nazik: altısının en ince sesi, sakin.",
+    cumle: "Ben Benek Uğur Böceği! Yoncada gezmeyi çok severim. Bu yonca senin için!", notlar: { A: "Adı “Benekli” diye okundu" } },
+];
+const TASLAKLAR = [
+  ["0-bugun", "Bugün", "Bugünkü kayıt, karşılaştırma için."],
+  ["A-ayar", "A · Ayar", "Aynı ses; hız ve ifade değişti."],
+  ["B-islem", "B · Ses işleme", "Bugünkü kayıt; perde, tempo, tını."],
+  ["C-etiket", "C · Duygu etiketi", "Yeni model; sahne yönergeleriyle."],
+];
+const liste = document.getElementById("liste");
+for (const h of HAYVANLAR) {
+  const s = document.createElement("section");
+  s.className = "hayvan";
+  s.innerHTML = `<div class="bas"><span class="emoji" aria-hidden="true">${h.emoji}</span><h2>${h.ad}</h2></div>
+    <p class="karakter">${h.karakter}</p><p class="cumle">“${h.cumle}”</p><div class="izgara"></div>`;
+  const iz = s.querySelector(".izgara");
+  for (const [dosya, baslik, aciklama] of TASLAKLAR) {
+    const kod = dosya[0];
+    const not = h.notlar[kod];
+    const k = document.createElement("div");
+    k.className = "taslakkutu";
+    k.innerHTML = `<b>${baslik}</b><small>${aciklama}</small><audio controls preload="none" src="ses/${h.id}-${dosya}.mp3"></audio>` +
+      (dosya === "0-bugun" ? "" : not ? `<span class="not no">${not}</span>` : `<span class="not ok">Yazıya çevirmede tam</span>`);
+    iz.appendChild(k);
+  }
+  liste.appendChild(s);
+}
+// Biri çalarken ötekiler sussun.
+document.addEventListener("play", (e) => {
+  for (const a of document.querySelectorAll("audio")) if (a !== e.target) a.pause();
+}, true);
+</script>
+</body>
+</html>
