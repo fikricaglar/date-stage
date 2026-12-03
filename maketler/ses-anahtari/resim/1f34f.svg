@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>yeşil elma</title>
+<defs>
+<radialGradient id="e1f34f-s"><stop offset="0" stop-color="#2A3A14" stop-opacity="0.3"/><stop offset="1" stop-color="#2A3A14" stop-opacity="0"/></radialGradient>
+<radialGradient id="e1f34f-b" cx="0.36" cy="0.34" r="0.76" fx="0.3" fy="0.26"><stop offset="0" stop-color="#EEFFB0"/><stop offset="0.34" stop-color="#A2DA52"/><stop offset="0.8" stop-color="#5CA830"/><stop offset="1" stop-color="#2F6E1C"/></radialGradient>
+<radialGradient id="e1f34f-r" cx=".72" cy=".95" r=".45"><stop offset="0" stop-color="#D6F58A" stop-opacity="0.6"/><stop offset="1" stop-color="#D6F58A" stop-opacity="0"/></radialGradient>
+<radialGradient id="e1f34f-c"><stop offset="0" stop-color="#2A5410" stop-opacity="0.7"/><stop offset="1" stop-color="#2A5410" stop-opacity="0"/></radialGradient>
+<radialGradient id="e1f34f-h"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="e1f34f-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ED65A"/><stop offset="0.5" stop-color="#2E8C34"/><stop offset="1" stop-color="#165E22"/></linearGradient>
+<linearGradient id="e1f34f-t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A6A44"/><stop offset="1" stop-color="#55321E"/></linearGradient>
+</defs>
+<ellipse cx="64" cy="115" rx="37" ry="6" fill="url(#e1f34f-s)"/>
+<path d="M64 38C55 28 24 30 22 62C20 94 42 114 57 112C61 111.5 62 110.5 64 110.5C66 110.5 67 111.5 71 112C86 114 108 94 106 62C104 30 73 28 64 38Z" fill="url(#e1f34f-b)"/>
+<path d="M64 38C55 28 24 30 22 62C20 94 42 114 57 112C61 111.5 62 110.5 64 110.5C66 110.5 67 111.5 71 112C86 114 108 94 106 62C104 30 73 28 64 38Z" fill="url(#e1f34f-r)"/>
+<ellipse cx="64" cy="40" rx="14" ry="6.5" fill="url(#e1f34f-c)"/>
+<path d="M65 42C65 32 64 25 61 18" fill="none" stroke="url(#e1f34f-t)" stroke-width="6" stroke-linecap="round"/>
+<path d="M60 28C54 17 40 13 28 18C33 30 47 35 60 28Z" fill="url(#e1f34f-l)"/>
+<path d="M57 26.5C49 23 40 20 32 19" fill="none" stroke="#C6F2A0" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="41" cy="60" rx="10" ry="16" fill="url(#e1f34f-h)" transform="rotate(28 41 60)"/>
+<ellipse cx="36" cy="52" rx="3.2" ry="5.5" fill="#fff" transform="rotate(28 36 52)" opacity="0.9"/>
+</svg>

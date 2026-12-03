@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>pasta dilimi</title>
+<defs>
+<radialGradient id="e1f370-s"><stop offset="0" stop-color="#4A2E14" stop-opacity="0.3"/><stop offset="1" stop-color="#4A2E14" stop-opacity="0"/></radialGradient>
+<linearGradient id="e1f370-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FBF3E4"/></linearGradient>
+<linearGradient id="e1f370-o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4E8D4"/><stop offset="0.5" stop-color="#E2CDAE"/><stop offset="1" stop-color="#C9AE88"/></linearGradient>
+<linearGradient id="e1f370-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0BE"/><stop offset="1" stop-color="#F6CC6E"/></linearGradient>
+<radialGradient id="e1f370-b" cx="0.36" cy="0.3" r="0.8" fx="0.3" fy="0.22"><stop offset="0" stop-color="#FF8A96"/><stop offset="0.35" stop-color="#F7344F"/><stop offset="0.8" stop-color="#CF1438"/><stop offset="1" stop-color="#8C0A26"/></radialGradient>
+</defs>
+<ellipse cx="64" cy="110" rx="50" ry="6" fill="url(#e1f370-s)"/>
+<path d="M58 72Q92 74 112 50V88Q92 112 58 110Z" fill="url(#e1f370-o)" stroke="#D9C4A6" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M62 104Q92 106 110 84" fill="none" stroke="#C9AE88" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+<path d="M18 52L58 72L58 110L18 90Z" fill="url(#e1f370-g)"/><path d="M18 65.7L58 85.7L58 90.2L18 70.2Z" fill="#FFFBF2"/><path d="M18 70.2L58 90.2L58 94L18 74Z" fill="#E8455E"/><path d="M18 74L58 94L58 97.1L18 77.1Z" fill="#FFFBF2"/><path d="M18 87L58 107L58 110L18 90Z" fill="#D9A04A" opacity=".6"/><path d="M18 52L58 72L58 75.8L18 55.8Z" fill="#FFFBF2"/>
+<path d="M18 52L58 72Q92 74 112 50Q70 44 18 52Z" fill="url(#e1f370-t)" stroke="#D9C4A6" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M58 72Q92 74 112 50" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>
+<ellipse cx="76" cy="56" rx="14" ry="6" fill="#fff" stroke="#E6D6BF" stroke-width="1.2"/>
+<ellipse cx="74" cy="48" rx="9" ry="6" fill="#fff" stroke="#E6D6BF" stroke-width="1.2"/>
+<path d="M76 47C66 47 62 36 66 28C69 22 76 22 78 26C80 22 87 22 90 28C94 36 86 47 76 47Z" fill="url(#e1f370-b)"/>
+<path d="M71 25C73 18 79 18 82 24C79 22 75 22 71 25Z" fill="#3FA43A"/>
+<ellipse cx="71" cy="32" rx="2.6" ry="5" fill="#fff" transform="rotate(25 71 32)" opacity=".8"/>
+<ellipse cx="80" cy="38" rx="1" ry="1.6" fill="#FFE27A"/>
+<ellipse cx="74" cy="40" rx="1" ry="1.6" fill="#FFE27A"/>
+<ellipse cx="84" cy="32" rx="1" ry="1.6" fill="#FFE27A"/>
+</svg>
