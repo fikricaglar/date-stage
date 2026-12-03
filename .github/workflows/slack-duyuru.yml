@@ -1,0 +1,71 @@
+# Slack duyurusu → #date (elle tetiklenir)
+#
+# NEDEN: yayın bildirimi (slack-yayin-bildirimi.yml) yalnız stage yayınında ve
+# "date-stage güncellendi" başlığıyla yazar. Yayın olmayan duyurular (analiz, karar
+# isteyen çalışma vb.) için bu iş akışı kullanılır; aynı SLACK_WEBHOOK_URL sırrını kullanır.
+#
+# KULLANIM:
+#   gh workflow run slack-duyuru.yml -R fikricaglar/date-stage \
+#     -f baslik="Kısa başlık" -f mesaj="$(cat duyuru.txt)"
+# Mesaj Slack mrkdwn biçimindedir (*kalın*, <adres|metin>); boş satırlar korunur.
+
+name: Slack duyurusu
+
+on:
+  workflow_dispatch:
+    inputs:
+      baslik:
+        description: "Duyurunun başlığı (tek satır)"
+        required: true
+      mesaj:
+        description: "Duyuru metni (Slack mrkdwn, çok satırlı olabilir)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  duyur:
+    runs-on: ubuntu-latest
+    env:
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+    steps:
+      - name: Slack'e yaz
+        if: ${{ env.SLACK_WEBHOOK_URL != '' }}
+        env:
+          BASLIK: ${{ inputs.baslik }}
+          MESAJ: ${{ inputs.mesaj }}
+        run: |
+          set -euo pipefail
+          tarih=$(TZ=Europe/Istanbul date '+%d.%m.%Y %H:%M')
+          # Slack bölümü en çok 3000 karakter alır: metin satır sınırından ~2800'lük parçalara bölünür.
+          printf '%s\n' "$MESAJ" | cat -s | perl -CS -ne '
+            BEGIN { $p = "" }
+            if (length($p) + length($_) > 2800 && length($p) > 0) { print $p, "\x1e"; $p = "" }
+            $p .= $_;
+            END { print $p }' > govde.txt
+          jq -n \
+            --arg baslik "$BASLIK" \
+            --rawfile govde govde.txt \
+            --arg tarih "$tarih" \
+            '{
+              text: ("date duyurusu — " + $baslik),
+              blocks: [
+                {type: "header", text: {type: "plain_text", text: "📣 date duyurusu", emoji: true}},
+                {type: "section", text: {type: "mrkdwn", text: ("*" + $baslik + "*")}},
+                ($govde | split("\u001e") | .[] | select(length > 0)
+                  | {type: "section", text: {type: "mrkdwn", text: .}}),
+                {type: "context", elements: [{type: "mrkdwn", text: $tarih}]}
+              ]
+            }' > payload.json
+          kod=$(curl -sS -o yanit.txt -w '%{http_code}' \
+            -H 'Content-Type: application/json' \
+            --data @payload.json "$SLACK_WEBHOOK_URL")
+          echo "Slack yanıtı: $kod $(cat yanit.txt)"
+          [ "$kod" = "200" ]
+
+      - name: Sır yoksa bilgilendir
+        if: ${{ env.SLACK_WEBHOOK_URL == '' }}
+        run: |
+          echo "SLACK_WEBHOOK_URL tanımlı değil — duyuru gönderilmedi."
+          exit 1
