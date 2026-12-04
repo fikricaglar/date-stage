@@ -50,8 +50,10 @@ jobs:
     # görünmez (GitHub Actions kuralı) — koşul hep boş sanıp adımı atlardı.
     env:
       # Elle tetiklemede slack=false ise webhook boş geçilir → bildirim atlanır.
-      # (push olayında inputs.slack boştur; boş != false → sır kullanılır.)
-      SLACK_WEBHOOK_URL: ${{ inputs.slack != false && secrets.SLACK_WEBHOOK_URL || '' }}
+      # push olayında `inputs.slack` boştur ve GitHub ifadelerinde boş (null) == false sayılır:
+      # eski `inputs.slack != false` koşulu her push'ta webhook'u boşaltıyor, Slack adımı sessizce
+      # atlanıyordu (2026-12-04, karar 117 yayını). Olay adına bakılır.
+      SLACK_WEBHOOK_URL: ${{ (github.event_name != 'workflow_dispatch' || inputs.slack) && secrets.SLACK_WEBHOOK_URL || '' }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
