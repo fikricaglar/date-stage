@@ -85,6 +85,12 @@ svg.i{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:
 .y-CB.acik .topuz,.y-CBK.acik .topuz{background:rgb(var(--c-surface));color:rgb(var(--c-brand-700))}
 .y-CB.kapali::before{background:rgb(var(--c-ink)/.25)}
 .y-CB.kapali .topuz,.y-CBK.kapali .topuz{background:rgb(var(--c-ink));color:#fff}
+/* CB-R — ürün sahibinin revizyonu: açık hal CB ile aynı; KAPALIDA nötr gri ailesi (temadan bağımsız):
+   topuz koyu gri, yol açık gri — aynı tonun (≈ 220°, düşük doygunluk) koyu ve açık hali. */
+.y-CBR.acik::before{background:rgb(var(--c-brand-600))}
+.y-CBR.acik .topuz{background:rgb(var(--c-surface));color:rgb(var(--c-brand-700))}
+.y-CBR.kapali::before{background:rgb(var(--gri-acik))}
+.y-CBR.kapali .topuz{background:rgb(var(--gri-koyu));color:#fff}
 /* CB-K — ara seçenek: CB + kapalıda mercan kırmızısı çarpı ve hafif kırmızı yol */
 .y-CBK.kapali::before{background:rgb(var(--kirmizi)/.28)}
 .y-CBK.kapali .topuz .carpi{stroke:rgb(var(--mercan-kirmizi));stroke-width:3.2}
@@ -134,6 +140,35 @@ svg.i{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:
 .dinle-satir.yer-tutucu{visibility:hidden}
 .dinle-alta .dinle-satir{display:grid;margin:10px auto 0}
 @media (hover:hover){.dinle-satir:not(:disabled):not(.dolu):hover{background:rgb(var(--c-brand-100))}.dinle-satir.dolu:not(:disabled):hover{background:rgb(var(--c-brand-700))}}
+/* CB-R "Dinle": (a) OKUNUYOR — yavaş nabız: dolgu brand-600 ↔ brand-700 ve dışa açılıp sönen halka,
+   1,4 sn periyot (0,71 Hz; WCAG 2.3.1'in saniyede 3 sınırının çok altında), simge sabit ve hep beyaz.
+   (b) BİTTİ — nabız durur; hoparlörü çevreleyen ~300° "yeniden" oku BİR KEZ çizilir (0,6 sn), sonra durur.
+   Azaltılmış hareket: okuma boyunca sabit çift halka; ok geçişsiz belirir. */
+.dinle-satir.cbr{overflow:visible}
+.dinle-satir.cbr.nabiz{animation:nabizDolgu 1.4s ease-in-out infinite}
+.dinle-satir.cbr.nabiz::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;animation:nabizHale 1.4s ease-out infinite}
+@keyframes nabizDolgu{0%,100%{background-color:rgb(var(--c-brand-600))}50%{background-color:rgb(var(--c-brand-700))}}
+@keyframes nabizHale{0%{box-shadow:0 0 0 0 rgb(var(--c-brand-500)/.55)}70%,100%{box-shadow:0 0 0 11px rgb(var(--c-brand-500)/0)}}
+.dinle-satir.cbr.donmus,.dinle-satir.cbr.donmus::after{animation-delay:var(--kare,0s)!important;animation-play-state:paused!important}
+.dinle-satir.cbr.bitti svg.i{width:34px;height:34px}
+.dinle-satir.cbr.bitti .sarmal-yay{stroke-dasharray:1;stroke-dashoffset:0}
+.dinle-satir.cbr.bitti.ciz .sarmal-yay{stroke-dashoffset:1;animation:yayCiz .6s ease-out forwards}
+.dinle-satir.cbr.bitti.ciz .sarmal-uc{opacity:0;animation:ucBelir .18s ease-out .5s forwards}
+@keyframes yayCiz{to{stroke-dashoffset:0}}
+@keyframes ucBelir{to{opacity:1}}
+@media (min-width:768px){.dinle-satir.cbr.bitti svg.i{width:40px;height:40px}}
+.azalt .dinle-satir.cbr.nabiz,.azalt .dinle-satir.cbr.nabiz::after{animation:none}
+.azalt .dinle-satir.cbr.nabiz{box-shadow:0 0 0 3px rgb(var(--c-surface)),0 0 0 6px rgb(var(--c-brand-500))}
+.azalt .dinle-satir.cbr.bitti.ciz .sarmal-yay{animation:none;stroke-dashoffset:0}
+.azalt .dinle-satir.cbr.bitti.ciz .sarmal-uc{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .dinle-satir.cbr.nabiz,.dinle-satir.cbr.nabiz::after{animation:none}
+  .dinle-satir.cbr.nabiz{box-shadow:0 0 0 3px rgb(var(--c-surface)),0 0 0 6px rgb(var(--c-brand-500))}
+  .dinle-satir.cbr.bitti.ciz .sarmal-yay{animation:none;stroke-dashoffset:0}
+  .dinle-satir.cbr.bitti.ciz .sarmal-uc{animation:none;opacity:1}
+}
+.etiket.secim{background:#1f7a4a;color:#fff}
+.blok.secim{box-shadow:0 0 0 3px #1f7a4a,0 10px 30px -20px rgba(40,30,90,.35)}
 /* Kart düzeninde yalnız anahtar varsa ikinci kapsül katmanı yok (kapsül içinde kapsül olmasın). */
 .kapsul.kart.yalin{background:none;box-shadow:none}
 
@@ -268,6 +303,9 @@ const TEMALAR = {
 const KIRMIZI = [217,45,58];
 /* CB-K'nin çarpısı: koyu topuz üstünde seçilen mercan kırmızısı (mürekkep üstünde ≥ 5:1). */
 const MERCAN_KIRMIZI = [255,107,107];
+/* CB-R kapalı hali: nötr gri ailesi (ton ≈ 220°, düşük doygunluk), temadan bağımsız. */
+const GRI_KOYU = [82,86,94];
+const GRI_ACIK = [196,199,205];
 const BEYAZ = [255,255,255];
 
 (function temaCss() {
@@ -275,7 +313,7 @@ const BEYAZ = [255,255,255];
   let css = "";
   for (const [id, t] of Object.entries(TEMALAR)) {
     const sec = id === "classic" ? `:root,[data-theme="classic"]` : `[data-theme="${id}"]`;
-    css += `${sec}{--c-ink:${u(t.ink)};--c-ink-soft:${u(t.inkSoft)};--c-surface:255 255 255;--c-brand-50:${u(t.b50)};--c-brand-100:${u(t.b100)};--c-brand-200:${u(t.b200)};--c-brand-500:${u(t.b500)};--c-brand-600:${u(t.b600)};--c-brand-700:${u(t.b700)};--c-accent:${u(t.accent)};--c-coral:${u(t.coral)};--c-mint:${u(t.mint)};--kirmizi:${u(KIRMIZI)};--mercan-kirmizi:${u(MERCAN_KIRMIZI)};--r-card:${t.rCard || "1.75rem"};--sh-card:${t.golge || VARSAYILAN_GOLGE};--bg-page:${t.bg};}\n`;
+    css += `${sec}{--c-ink:${u(t.ink)};--c-ink-soft:${u(t.inkSoft)};--c-surface:255 255 255;--c-brand-50:${u(t.b50)};--c-brand-100:${u(t.b100)};--c-brand-200:${u(t.b200)};--c-brand-500:${u(t.b500)};--c-brand-600:${u(t.b600)};--c-brand-700:${u(t.b700)};--c-accent:${u(t.accent)};--c-coral:${u(t.coral)};--c-mint:${u(t.mint)};--kirmizi:${u(KIRMIZI)};--mercan-kirmizi:${u(MERCAN_KIRMIZI)};--gri-koyu:${u(GRI_KOYU)};--gri-acik:${u(GRI_ACIK)};--r-card:${t.rCard || "1.75rem"};--sh-card:${t.golge || VARSAYILAN_GOLGE};--bg-page:${t.bg};}\n`;
   }
   const s = document.createElement("style");
   s.textContent = css;
@@ -291,6 +329,8 @@ const IKON = {
   // Tekrar dinle: hoparlör + saat yönünde dönen ok (dalgaların yerine). Özel çizim (maket).
   tekrar: svg('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" stroke-width="1.8"/><path d="M3 3v5h5" stroke-width="1.8"/><path d="M16.4 7.2v9.6l-3.4-2.8H9.2V10h3.8z" fill="currentColor" stroke-width="1.2"/>'),
   // Dalga çubukları (lucide audio-lines) ve sönmüş hali: çubuklar yatışır + eğik çizgi.
+  // CB-R "okuma bitti": hoparlörü çevreleyen ~300° yay (saat yönünde) + ok ucu; ortada küçük dolu hoparlör.
+  sarmal: svg('<path class="sarmal-yay" pathLength="1" d="M12 3a9 9 0 1 1-7.79 4.5"/><path class="sarmal-uc" d="M0.9 8.7 4.21 7.5 4.85 11.05"/><path d="M13.5 8.4v7.2l-2.7-2.2H8.5v-2.8h2.3z" fill="currentColor" stroke-width="1.3"/><path d="M15.6 10.3a2.4 2.4 0 0 1 0 3.4" stroke-width="1.6"/>'),
   dalga: svg('<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>'),
   dalgaYok: svg('<g opacity=".55"><path d="M2 11v1"/><path d="M6 9.5v4"/><path d="M10 8v7"/><path d="M14 10v3"/><path d="M18 9v5"/><path d="M22 11v1"/></g><path d="M4 3.5l16 17" stroke="#fff" stroke-width="5"/><path d="M4 3.5l16 17"/>'),
   geri: svg('<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'),
@@ -306,6 +346,7 @@ const VARYANTLAR = {
   C: { ad: "C — Dinle sorunun yanında", topuzAcik: IKON.ses, topuzKapali: IKON.sesYok, dinleIkon: IKON.ses, dinleBaslikta: true },
   D: { ad: "D — Konuşan Dinle", topuzAcik: IKON.dalga, topuzKapali: IKON.dalgaYok, dinleIkon: IKON.ses },
   CB: { ad: "Önerilen birleşim — C'nin yeri + B'nin topuzu", tombul: true, dinleDolu: true, topuzAcik: IKON.ses, topuzKapali: IKON.sesYok, dinleIkon: IKON.ses, dinleBaslikta: true },
+  CBR: { ad: "CB-R — CB (ürün sahibinin revizyonu)", tombul: true, dinleDolu: true, cbr: true, topuzAcik: IKON.ses, topuzKapali: IKON.sesYok, dinleIkon: IKON.ses, dinleBaslikta: true },
   CBK: { ad: "CB-K — ara seçenek: CB + kapalıda kırmızı çarpı", tombul: true, dinleDolu: true, topuzAcik: IKON.ses, topuzKapali: IKON.sesYok, dinleIkon: IKON.ses, dinleBaslikta: true },
 };
 
@@ -332,8 +373,34 @@ function dinleBaslikta(v, o) {
   const dolu = V.dinleDolu ? " dolu" : "";
   // Ses kapalıyken düğme gizlenir ama YERİ KORUNUR: başlık ortası ve ızgara kaymaz.
   if (!o.acik) return `<span class="dinle-satir yer-tutucu${dolu}" aria-hidden="true"></span>`;
+  if (V.cbr) {
+    // Durum: "okuyor" (nabız) | "bitti" (yeniden oku). `kare` (sn): nabzı o anda dondurur (durağan görüntü için).
+    const durum = o.dinleDurum || "bitti";
+    const sinif = durum === "okuyor" ? " nabiz" : " bitti" + (o.ciz ? " ciz" : "");
+    const don = durum === "okuyor" && o.kare != null ? ` donmus" style="--kare:-${o.kare}s` : "";
+    return `<button type="button" class="dinle-satir dolu cbr${sinif}${don}" ${o.kilit ? "disabled" : ""} aria-label="Dinle" data-dinle data-cbr-dinle data-durum="${durum}">${durum === "okuyor" ? IKON.ses : IKON.sarmal}</button>`;
+  }
   return `<button type="button" class="dinle-satir${dolu}${o.okuyor ? " okuyor" : ""}" ${o.kilit ? "disabled" : ""} aria-label="Dinle" data-dinle>${IKON.ses}</button>`;
 }
+
+/** CB-R tanıtımı: "Dinle"ye basınca (ya da demo başlarken) ~4 sn "okunuyor", sonra "bitti" (ok bir kez çizilir). */
+const OKUMA_MS = 4000;
+function cbrOkut(btn) {
+  if (!btn || btn.disabled) return;
+  clearTimeout(btn._zaman);
+  btn.className = "dinle-satir dolu cbr nabiz";
+  btn.dataset.durum = "okuyor";
+  btn.innerHTML = IKON.ses;
+  btn._zaman = setTimeout(() => {
+    btn.className = "dinle-satir dolu cbr bitti ciz";
+    btn.dataset.durum = "bitti";
+    btn.innerHTML = IKON.sarmal;
+  }, OKUMA_MS);
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cbr-dinle]");
+  if (b) cbrOkut(b);
+});
 
 /** 3 satırı aşan soruda "Dinle" başlığın altına, ortaya iner (satır sayısı düğmesiz ölçülür). */
 function dinleHizala(kap) {
@@ -401,6 +468,7 @@ function kontrastCiftleri(v, t) {
     case "A": return [["açık yol / kapsül", t.b600, BEYAZ], ["açık simge / topuz", t.b700, BEYAZ], ["kapalı kırmızı yol / kapsül", KIRMIZI, BEYAZ], ["kapalı simge / topuz", KIRMIZI, BEYAZ]];
     case "B": return [["açık topuz / beyaz halka", t.b600, BEYAZ], ["açık simge / topuz", BEYAZ, t.b600], ["kapalı topuz / beyaz halka", t.ink, BEYAZ], ["kapalı simge / topuz", BEYAZ, t.ink]];
     case "CB": return [["açık yol / kapsül", t.b600, BEYAZ], ["açık simge / topuz", t.b700, BEYAZ], ["kapalı topuz / beyaz halka", t.ink, BEYAZ], ["kapalı simge / topuz", BEYAZ, t.ink], ["Dinle simgesi / dolu zemin", BEYAZ, t.b600]];
+    case "CBR": return [["açık yol / kapsül", t.b600, BEYAZ], ["açık simge / topuz", t.b700, BEYAZ], ["kapalı koyu gri topuz / açık gri yol", GRI_KOYU, GRI_ACIK], ["kapalı beyaz simge / koyu gri topuz", BEYAZ, GRI_KOYU], ["kapalı topuz / beyaz halka", GRI_KOYU, BEYAZ], ["Dinle simgesi / dolgu (600)", BEYAZ, t.b600], ["Dinle simgesi / nabız dolgusu (700)", BEYAZ, t.b700]];
     case "CBK": return [["açık yol / kapsül", t.b600, BEYAZ], ["açık simge / topuz", t.b700, BEYAZ], ["kapalı topuz / beyaz halka", t.ink, BEYAZ], ["kapalı kırmızı çarpı / koyu topuz", MERCAN_KIRMIZI, t.ink], ["Dinle simgesi / dolu zemin", BEYAZ, t.b600]];
     case "C": return [["açık yol / kapsül", t.b600, BEYAZ], ["açık simge / topuz", t.b700, BEYAZ], ["kapalı yol kenarı / kapsül", halka85, BEYAZ], ["kapalı topuz kenarı / topuz", t.inkSoft, BEYAZ], ["kapalı çarpı / topuz", KIRMIZI, BEYAZ]];
     case "D": return [["açık yol / kapsül", t.b600, BEYAZ], ["açık simge / topuz", t.b700, BEYAZ], ["kapalı yol kenarı / kapsül", halka85, BEYAZ], ["kapalı topuz kenarı / topuz", t.inkSoft, BEYAZ], ["kapalı simge / topuz", t.ink, BEYAZ]];
@@ -409,6 +477,7 @@ function kontrastCiftleri(v, t) {
 /** Açık ve kapalı halin renkçe ne kadar ayrıştığı (yol ya da topuz dolgusu). */
 function acikKapaliFarki(v, t) {
   if (v === "CB" || v === "CBK") return kontrast(BEYAZ, t.ink); // topuz: beyaz ↔ koyu
+  if (v === "CBR") return kontrast(BEYAZ, GRI_KOYU);
   if (v === "A") return kontrast(t.b600, KIRMIZI);
   if (v === "B") return kontrast(t.b600, t.ink);
   if (v === "bugun") return kontrast(t.b600, karistir(t.inkSoft, 0.15, BEYAZ));
@@ -425,11 +494,12 @@ if (P.get("ekran") === "sahne") {
   document.documentElement.dataset.theme = P.get("tema") || "classic";
   kok.innerHTML = sahneEkrani(P.get("v") || "bugun", {
     tema: P.get("tema") || "classic", acik: P.get("ses") !== "kapali", kilit: P.get("kilit") === "1",
-    okuyor: P.get("okuyor") === "1", vurgu: P.get("vurgu") === "1", uzun: P.get("baslik") === "uzun", cokUzun: P.get("baslik") === "cokuzun",
+    okuyor: P.get("okuyor") === "1", dinleDurum: P.get("dinle") || undefined, kare: P.get("kare"), ciz: P.get("ciz") === "1", vurgu: P.get("vurgu") === "1", uzun: P.get("baslik") === "uzun", cokUzun: P.get("baslik") === "cokuzun",
     modul: Number(P.get("modul") || 3), geri: P.get("geri") === "1",
   });
   baglaAnahtarlar(kok);
   dinleHizala(kok);
+  if (P.get("demo") === "1") cbrOkut(kok.querySelector("[data-cbr-dinle]"));
 } else if (P.get("ekran") === "olc") {
   olcumKipi();
 } else {
@@ -619,13 +689,99 @@ function bolumHtml(v) {
   </section>`;
 }
 
+function cbrBolumu() {
+  const v = "CBR";
+  const q = (ek, tema = "classic") => `ekran=sahne&v=${v}&tema=${tema}&${ek}`;
+  const sahnecik = (ic, alt, ek = "") => `<div class="ornek"><div class="sahnecik"${ek}>${ic}</div><span class="alt">${alt}</span></div>`;
+  const d = (o) => `<span style="display:inline-block">${dinleBaslikta(v, { acik: true, ...o })}</span>`;
+  const temaHucreleri = Object.entries(TEMALAR).map(([id, t]) => {
+    const ciftler = kontrastCiftleri(v, t);
+    const enDusuk = ciftler.reduce((m, c) => { const k = kontrast(c[1], c[2]); return k < m.k ? { k, ad: c[0] } : m; }, { k: 99, ad: "" });
+    return `<div class="tema-hucre" data-theme="${id}"><span class="ad">${t.ad}</span>
+      <div class="ikili">${kapsul(v, { sahne: true, acik: true })}${kapsul(v, { sahne: true, acik: false })}</div>
+      <div class="ikili">${d({ dinleDurum: "okuyor", kare: 0.7 })}${d({ dinleDurum: "bitti" })}</div>
+      <span class="k ${enDusuk.k < 3 ? "dusuk" : ""}" title="${ciftler.map((c) => `${c[0]}: ${kontrast(c[1], c[2]).toFixed(2)}`).join("\n")}">en düşük ${enDusuk.k.toFixed(1)}:1<br>${enDusuk.ad}</span></div>`;
+  }).join("");
+  const c = (a, b) => kontrast(a, b).toFixed(1);
+  return `<section class="blok secim" id="v-CBR" data-bolum="CBR">
+    <h2>CB-R — CB (ürün sahibinin revizyonu)</h2>
+    <span class="etiket secim">ürün sahibinin seçimi</span><span class="etiket">2026-12-04 revizyonu</span>
+    <p class="fikir">CB'nin aynısı, üç farkla: (1) ses kapalıyken topuz NÖTR KOYU GRİ, yol AÇIK GRİ — aynı gri tonun koyu ve açık hali, temadan bağımsız; (2) soru seslendirilirken “Dinle” yavaşça nabız atar (“şu an sesli”); (3) seslendirme bitince nabız durur ve hoparlörü çevreleyen dairesel “yeniden” oku bir kez çizilerek belirir.</p>
+    <p class="not">Ürün sahibinin sözleri: “B'nin topuzundaki filler koyu gri olsun… toggle switch'in açık gri rengiyle paralellik göstermiş olacak.” · “…hoparlör butonu metinler okunurken yanıp sönsün. O esnada sesli yayında olduğunu işaret etmiş olsun.” · “Metin seslendirmesi bitince dursun ve … sarmal şeklindeki ok hoparlör simgesini çevrelesin.”</p>
+
+    <h3>Canlı tanıtım (360 px) — açılışta ~4 sn “okunuyor”, sonra “bitti”; “Dinle”ye basınca yeniden okunuyor</h3>
+    <div class="sira">
+      <div class="ornek">${cerceve(q("ses=acik&modul=3&demo=1"), 360, 720, "CB-R canlı tanıtım")}<span class="alt">Canlı: Dinle'ye basın (maket ~4 sn “okur”). Ses düğmesine basınca kapalı hal.</span></div>
+      <div class="ornek" style="flex:1;min-width:0">
+        <p><b>Üç hal (yakın plan; büyütülmüş)</b></p>
+        <div class="sira">
+          ${sahnecik(`${kapsul(v, { sahne: true, acik: true })} ${d({ dinleDurum: "okuyor" })}`, "(a) Okunuyor — canlı nabız")}
+          ${sahnecik(`${kapsul(v, { sahne: true, acik: true })} ${d({ dinleDurum: "bitti", ciz: true })}`, "(b) Okuma bitti — yeniden oku (basın: tekrar okur)")}
+          ${sahnecik(`${kapsul(v, { sahne: true, acik: false })}`, "(c) Ses kapalı — Dinle gizli, yeri korunur; koyu gri topuz")}
+          ${sahnecik(`${kapsul(v, { sahne: true, acik: true })} ${d({ dinleDurum: "bitti", kilit: true })}`, "Kilitli (geçiş, kapı, dönüş okuması): %40, çerçevesiz")}
+        </div>
+        <p style="margin-top:10px"><b>Okunuyor — nabzın üç anı (durağan görüntü için donduruldu)</b></p>
+        <div class="sira">
+          ${sahnecik(d({ dinleDurum: "okuyor", kare: 0 }), "0,0 sn — en açık an: dolgu brand-600, halka yok")}
+          ${sahnecik(d({ dinleDurum: "okuyor", kare: 0.5 }), "0,5 sn — dolgu koyulaşıyor, halka açılıyor")}
+          ${sahnecik(d({ dinleDurum: "okuyor", kare: 0.7 }), "0,7 sn — en yüksek an: dolgu brand-700, halka geniş")}
+        </div>
+      </div>
+    </div>
+
+    <h3>Telefon 360 px — okunuyor · bitti · ses kapalı</h3>
+    <div class="sira">
+      <div class="ornek">${cerceve(q("ses=acik&modul=3&dinle=okuyor"), 360, 720, "360 okunuyor")}<span class="alt">(a) Okunuyor (canlı)</span></div>
+      <div class="ornek">${cerceve(q("ses=acik&modul=3&dinle=bitti"), 360, 720, "360 bitti")}<span class="alt">(b) Okuma bitti</span></div>
+      <div class="ornek">${cerceve(q("ses=kapali&modul=3"), 360, 720, "360 ses kapalı")}<span class="alt">(c) Ses kapalı</span></div>
+    </div>
+
+    <h3>Geniş ekran 1280 px (0,43 ölçek) ve sağ üst köşe gerçek boyut</h3>
+    <div class="sira">
+      <div class="ornek">${genis(q("ses=acik&modul=3&dinle=okuyor"), "1280 okunuyor")}<span class="alt">(a) Okunuyor</span></div>
+      <div class="ornek">${genis(q("ses=acik&modul=3&dinle=bitti"), "1280 bitti")}<span class="alt">(b) Okuma bitti</span></div>
+    </div>
+    <div class="sira" style="margin-top:12px">
+      <div class="ornek">${genis(q("ses=kapali&modul=3"), "1280 ses kapalı")}<span class="alt">(c) Ses kapalı</span></div>
+      <div class="ornek">${kose(q("ses=kapali&modul=3"), "1280 köşe ses kapalı")}<span class="alt">1280 px köşe, gerçek boyut · ses kapalı</span>
+      ${kose(q("ses=acik&modul=3"), "1280 köşe ses açık")}<span class="alt">1280 px köşe, gerçek boyut · ses açık</span></div>
+    </div>
+
+    <h3>Altı tema — anahtar (açık / kapalı) ve Dinle (okunuyor / bitti)</h3>
+    <div class="tema-izgara" data-renkkor>${temaHucreleri}</div>
+    <p class="not"><b>Griler:</b> koyu gri topuz rgb(${GRI_KOYU.join(" ")}), açık gri yol rgb(${GRI_ACIK.join(" ")}) — ikisi de ≈ 220° tonda, düşük doygunlukta; temadan bağımsız. Koyu gri topuz ↔ açık gri yol ${c(GRI_KOYU, GRI_ACIK)}:1 · beyaz simge ↔ koyu gri topuz ${c(BEYAZ, GRI_KOYU)}:1 · koyu gri topuz ↔ beyaz kapsül ${c(GRI_KOYU, BEYAZ)}:1 · açık gri yol ↔ beyaz kapsül ${c(GRI_ACIK, BEYAZ)}:1 (yol durumu taşımaz; durumu topuz taşır). Açık hal temanın renginde; kapalı hal her temada aynı nötr gri — iki hal arasındaki fark renk değil “renkli ↔ renksiz” olarak da okunur. Dinle beyaz simge ↔ dolgu: en düşük Dalgacık Yunus'ta ${c(BEYAZ, TEMALAR.mascot.b600)}:1 (brand-600); nabızda dolgu koyulaştığı (brand-700) için kontrast okuma sırasında düşmez.</p>
+
+    <h3>Davranış ve süreler</h3>
+    <ul>
+      <li><b>Okunuyor:</b> nabız 1,4 sn periyot (saniyede 0,71 kez; WCAG 2.3.1 sınırı saniyede 3), yumuşak giriş-çıkış. Dolgu brand-600 ↔ brand-700 arasında koyulaşır, dışa 11 px açılıp sönen bir halka eşlik eder; simge sabit ve hep beyaz. Sert açık-kapa yok.</li>
+      <li><b>Bitti:</b> nabız hemen durur; simge “yeniden” okuna döner: ~300° yay 0,6 sn'de bir kez çizilir, ok ucu 0,5. sn'de 0,18 sn'de belirir. Sonra hiçbir şey hareket etmez (ok dönmez).</li>
+      <li><b>Basılabilirlik:</b> ürünün bugünkü kuralı korunur — “Dinle” yalnız geçişte, kapıda ve dönüş okumasında kilitlidir (karar 43/46); sorunun okunması sırasında kilitli DEĞİLDİR. Okunurken basılırsa bugünkü gibi yönerge yeniden okunur (nabız sürer). Maket bunu taklit eder.</li>
+      <li><b>Azaltılmış hareket:</b> okunurken nabız yerine sabit çift halka (beyaz + tema rengi) okuma boyunca; bitince ok çizim olmadan, doğrudan görünür.</li>
+      <li><b>Ses kapalı:</b> Dinle gizlenir, yeri korunur (başlık ve ızgara kaymaz); anahtarda koyu gri topuz, açık gri yol, beyaz çarpılı hoparlör.</li>
+      <li><b>Erişilebilir ad değişmez:</b> “Dinle”. Okuma durumu ekran okuyucuya ayrıca duyurulmaz (seslendirmenin kendisi duyuluyor).</li>
+    </ul>
+
+    <h3>Riskler ve önerilen hafifletmeler (varsayılan: ürün sahibinin istediği uygulandı)</h3>
+    <table class="k">
+      <tr><th>Risk</th><th>Önerilen hafifletme (uygulanmadı; ürün sahibi isterse)</th></tr>
+      <tr><td>Soru okunurken başlığın yanında nabız atan dolu düğme çocuğun dikkatini sorudan ve seçeneklerden çekebilir; dikkat ölçen bölümlerde (Bölüm 3 İşitsel Dikkat, Bölüm 5 Görev Kartları) ölçüme karışabilir.</td><td>Nabzı yalnız halkada (gölgede) tut, dolgu ve simge sabit kalsın; ya da belirgin nabzı yalnız alıştırma turunda göster, gerçek sorularda yalnız ince sabit halka. Bölüm 5'te tamamen kapatmak da düşünülebilir.</td></tr>
+      <tr><td>Dairesel ok 4–5 yaşta “baştan başla / taramayı sıfırla” diye okunabilir; çocuk basmaktan çekinebilir ya da yetişkin endişelenebilir.</td><td>Ok ucunu küçük tut, hoparlörü belirgin bırak (bu maketteki gibi); alıştırma turunda hayvanın ya da yetişkinin “buna basınca yeniden dinlersin” demesi (yeni metin gerekir — TASLAK, PM onayı).</td></tr>
+      <tr><td>Benek Uğur Böceği temasında dolu “Dinle” kırmızı; Dalgacık Yunus'ta mercan. Nabız atan kırmızı düğme “hata/uyarı” gibi okunabilir ve renk ölçen sorularla yarışır.</td><td>Bu iki temada Dinle dolgusunu tema yerine nötr koyu (ör. mürekkep) yapmak ya da C'deki soluk zemini kullanmak.</td></tr>
+      <tr><td>Hoparlör simgesi okunurken iki yerde: dolu Dinle ve açık anahtarın topuzu.</td><td>Ağırlık farkı (dolu / küçük tema renkli) bunu azaltıyor; istenirse açık topuzda simge yerine boş topuz (bugünkü gibi).</td></tr>
+      <tr><td>Kapalı halin griliği bazı temalarda (özellikle sıcak tonlu Yunus, Ahtapot) “devre dışı/bozuk” hissi verebilir.</td><td>Griler bilerek nötr; istenirse grinin tonu temanın mürekkebine doğru hafifçe ısıtılabilir (ürün sahibi nötr istedi).</td></tr>
+      <tr><td>Okuma durumunun düğmeye iletilmesi kabukta yeni bir durum ister (ses ne zaman başladı/bitti); seslendirme hiç çalmazsa (ses sorunu) düğme ilk açılışta “bitti” görünmeli.</td><td>Uygulamada ses başlamazsa doğrudan “bitti” hali; nabız yalnız gerçekten çalarken.</td></tr>
+    </table>
+    <p class="not">360 px sığma: köşede yalnız anahtar (≈ 70 px) — bölüm çipi bugünden rahat (aşağıdaki ölçüm tablosunda CB-R satırı).</p>
+  </section>`;
+}
+
 function kirmiziKarsilastirma() {
   const satir = (v, ad) => `<tr><th style="max-width:150px">${ad}</th>${Object.entries(TEMALAR).map(([id]) => `<td data-theme="${id}" style="background:var(--bg-page);text-align:center"><div class="ikili" style="justify-content:center;zoom:.6">${kapsul(v, { sahne: true, acik: true })}${kapsul(v, { sahne: true, acik: false })}</div></td>`).join("")}</tr>`;
   return `<section class="blok" id="kirmizi">
     <h2>Kırmızı mı, yumuşatılmış kırmızı mı? (yan yana)</h2>
     <p class="ozet">Aynı anahtarın açık ve kapalı hali yedi biçimde, altı temada. Üst çubuktan “renk körlüğü benzetimi”ni açıp kırmızının neyi taşıdığına bakın. Karar ürün sahibinin.</p>
     <div data-renkkor style="overflow-x:auto"><table class="k"><tr><th></th>${Object.values(TEMALAR).map((t) => `<th>${t.ad}</th>`).join("")}</tr>
-      ${satir("A", "A · dolu kırmızı yol")}${satir("C", "C · gri yol + kırmızı çarpı")}${satir("D", "D · gri yol, kırmızısız")}${satir("CBK", "CB-K · koyu topuz + kırmızı çarpı (ara)")}${satir("CB", "CB · koyu topuz, kırmızısız (öneri)")}${satir("B", "B · koyu topuz, kırmızısız")}${satir("bugun", "Bugün")}
+      ${satir("A", "A · dolu kırmızı yol")}${satir("C", "C · gri yol + kırmızı çarpı")}${satir("D", "D · gri yol, kırmızısız")}${satir("CBR", "CB-R · koyu gri topuz (seçim)")}${satir("CBK", "CB-K · koyu topuz + kırmızı çarpı (ara)")}${satir("CB", "CB · koyu topuz, kırmızısız (öneri)")}${satir("B", "B · koyu topuz, kırmızısız")}${satir("bugun", "Bugün")}
     </table></div>
   </section>`;
 }
@@ -641,10 +797,11 @@ function karsilastirmaSayfasi() {
   </div>
   <main>
     <span class="etiket">KAN-275 · karar 105'in devamı</span><span class="etiket taslak">MAKET — ürün kodu değil</span>
-    <h1>Ses anahtarı ve “Dinle”: dört varyant, önerilen birleşim ve kırmızılı ara seçenek</h1>
+    <h1>Ses anahtarı ve “Dinle”: ürün sahibinin seçimi (CB-R) ve karşılaştırılan varyantlar</h1>
     <p class="ozet"><b>Ürün sahibi notu (2026-12-03):</b> (1) Ses kapalıyken kapalı olduğu tam anlaşılmıyor; topuz belirgin değil, yolda renk yok. Topuzda iki halde de bir simge olsun, iki hal aynı dili konuşsun; kapalıda kırmızı önerildi. (2) Soldaki hoparlör (“Dinle”) soru ekranlarında yönergeyi TEKRAR dinletir; bu işlev kalmalı ama fark edilmiyor.</p>
     <p class="ozet"><b>Değişmeyenler:</b> dokunma yüksekliği 56 px; erişilebilir ad eylemi söyler (“Sesi kapat” / “Sesi aç”), <code>role="switch"</code> / <code>aria-pressed</code> yok; ses kapalıyken “Dinle” gizli; “Dinle” geçiş, kapı ve dönüş okumasında kilitli (karar 43/46). Ölçüm akışına dokunulmaz.</p>
-    <p class="ozet"><b>Nasıl okunur:</b> her varyantta yakın plan (basılabilir), 360 px telefon (gerçek taramada geri oku yoktur), 1280 px geniş ekran, kart düzeni ve altı temanın önizlemesi. En altta 360 px sığma ölçümü, karşılaştırma tablosu ve öneri. Hızlı geçiş: <a href="#v-bugun">Bugün</a> · <a href="#v-A">A</a> · <a href="#v-B">B</a> · <a href="#v-C">C</a> · <a href="#v-D">D</a> · <a href="#v-CB">CB (öneri)</a> · <a href="#v-CBK">CB-K (ara)</a> · <a href="#kirmizi">Kırmızı yan yana</a> · <a href="#sigma">360 sığma</a> · <a href="#tablo">Tablo ve öneri</a></p>
+    <p class="ozet"><b>Nasıl okunur:</b> her varyantta yakın plan (basılabilir), 360 px telefon (gerçek taramada geri oku yoktur), 1280 px geniş ekran, kart düzeni ve altı temanın önizlemesi. En altta 360 px sığma ölçümü, karşılaştırma tablosu ve öneri. Hızlı geçiş: <a href="#v-CBR"><b>CB-R (seçim)</b></a> · <a href="#v-bugun">Bugün</a> · <a href="#v-A">A</a> · <a href="#v-B">B</a> · <a href="#v-C">C</a> · <a href="#v-D">D</a> · <a href="#v-CB">CB (öneri)</a> · <a href="#v-CBK">CB-K (ara)</a> · <a href="#kirmizi">Kırmızı yan yana</a> · <a href="#sigma">360 sığma</a> · <a href="#tablo">Tablo ve öneri</a></p>
+    ${cbrBolumu()}
     ${["bugun", "A", "B", "C", "D", "CB", "CBK"].map(bolumHtml).join("")}
     ${kirmiziKarsilastirma()}
     <section class="blok" id="sigma"><h2>360 px sığma ölçümü (bölüm çipi)</h2>
@@ -694,6 +851,7 @@ function tabloHtml() {
   return `<section class="blok" id="tablo"><h2>Karşılaştırma ve öneri</h2>
   <table class="k">
     <tr><th></th><th>Durum netliği (kapalı)</th><th>İki halde bütünlük</th><th>“Dinle” keşfi</th><th>360 px sığma</th><th>Çocuk için risk</th><th>Uygulama büyüklüğü</th></tr>
+    <tr style="outline:2px solid #1f7a4a"><th>CB-R · ürün sahibinin seçimi (CB + gri kapalı hal + nabız/yeniden oku)</th><td class="iyi">Güçlü (koyu gri dolu topuz, açık gri yol)</td><td class="iyi">Çok güçlü (gri aile; açıkta tema rengi)</td><td class="iyi">Çok güçlü (yer + dolu düğme + okunurken nabız + bitince yeniden oku)</td><td class="iyi">Bugünden iyi</td><td class="orta">Orta: okunurken nabız atan öğe dikkati çekebilir; dairesel ok “baştan başla” okunabilir; Uğur temasında kırmızı</td><td class="orta">Orta–büyük (okuma durumu düğmeye taşınmalı)</td></tr>
     <tr><th>Bugün</th><td class="zayif">Zayıf: boş yol, silik topuz</td><td class="orta">Orta: açıkta boş topuz</td><td class="zayif">Zayıf</td><td class="orta">B4 2 satır</td><td class="iyi">Düşük</td><td>—</td></tr>
     <tr><th>A · Kırmızı kapalı</th><td class="iyi">Çok güçlü (kırmızı yol)</td><td class="iyi">Güçlü</td><td class="orta">Orta (dönen ok; yeni yazı yok)</td><td class="iyi">Bugünle aynı</td><td class="zayif">Yüksek: “hata” çağrışımı, ölçülen renklerle yarışma, Uğur Böceği temasında açık = kapalı rengi</td><td class="iyi">Küçük</td></tr>
     <tr><th>B · Renkli topuz + yazılı Dinle</th><td class="iyi">Güçlü (koyu dolu topuz)</td><td class="iyi">Çok güçlü (topuz hep dolu ve simgeli)</td><td class="orta">Orta (yazı yetişkine; çocuk okumaz)</td><td class="iyi">Bugünle aynı (simge altı yazı)</td><td class="iyi">Düşük</td><td class="iyi">Küçük</td></tr>
@@ -703,6 +861,7 @@ function tabloHtml() {
     <tr><th>CB-K · ara seçenek (CB + kapalıda kırmızı çarpı)</th><td class="iyi">Çok güçlü (koyu topuz + kırmızı çarpı)</td><td class="iyi">Güçlü</td><td class="iyi">Çok güçlü</td><td class="iyi">Bugünden iyi</td><td class="orta">Orta: küçük kırmızı “hata” çağrışımı + CB'nin başlık riski</td><td class="orta">Orta</td></tr>
   </table>
   <h3>Öneri</h3>
+  <p><b>Ürün sahibi CB'yi seçti</b> ve revize etti: <a href="#v-CBR">CB-R</a> (sayfanın en üstünde). Aşağısı seçim öncesi önerinin kaydıdır.</p>
   <p><b>CB (önerilen birleşim)</b>: “Dinle” okuduğu cümlenin yanında ve dolu; köşedeki anahtar açıkken sakin, kapalıda koyu dolu topuz. Keşif sorununu kalıcı çözen şey düğmenin yeri, vurguyu da “Dinle” taşımalı (aynı hoparlör köşede aynı ağırlıkta durmasın). Kapalı hali koyu topuz netleştirir; kırmızı gerekmez. Başlık alanı değişmesin denirse ikinci tercih <b>B</b>.</p>
   <p><b>Kırmızı konusunda:</b> A netliği en yüksek seçenek, ama tarama bağlamında “hata” çağrışımı, ölçülen renklerle (Bölüm 4–6) yarışması ve Uğur Böceği temasıyla çatışması nedeniyle önerilmez. Ürün sahibi kırmızı isterse <b>CB-K</b> (koyu topuzda kırmızı çarpı + hafif kırmızı yol) ara yoldur: kırmızı küçük alanda kalır, durumu yine koyu topuz taşır. C'deki gri yol + kırmızı çarpı da benzer bir ara yoldur.</p>
   <p class="not">Varyantların parçaları birleştirilebilir: “konuşan Dinle” (D) ve alıştırma halesi A, B, C, CB ve CB-K'ya eklenebilir; A'nın “tekrar” simgesi B ve D'de de kullanılabilir.</p>
