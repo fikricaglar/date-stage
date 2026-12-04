@@ -1,0 +1,166 @@
+# date-stage yayını → Cloudflare Pages + Slack (#date)
+#
+# NEDEN: Stage 2026-12-04'te GitHub Pages'ten Cloudflare Pages'e taşındı (ürün sahibi).
+# Yayın yöntemi DEĞİŞMEDİ: bu depoya her push bir yayındır (index.html + assets + audio
+# kopyalanır). Bu iş akışı depoyu Cloudflare Pages'e yükler, yükleme BİTİNCE yayın notunu
+# #date kanalına yazar — yani mesaj atıldığında adres gerçekten güncel olur. Kimsenin
+# makinesinde Cloudflare kimliği gerekmez; yetki yalnız bu deponun sırlarındadır.
+#
+# MESAJIN KAYNAĞI: yayın commit'inin mesajıdır. Commit mesajları PM diliyle
+# (teknik terimsiz) yazılır; Slack'e giden metin de odur.
+#
+# SIRLAR (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN  — izin: Account · Cloudflare Pages · Edit (yalnız bu hesap)
+#   CLOUDFLARE_ACCOUNT_ID — Cloudflare hesap kimliği (panel adresindeki uzun kimlik)
+#   SLACK_WEBHOOK_URL     — yoksa bildirim SESSİZCE atlanır, yayın etkilenmez
+# Cloudflare projesi (date-stage) yoksa ilk koşuda kendiliğinden açılır.
+
+name: Cloudflare yayını
+
+on:
+  push:
+    branches: [main]
+    # Yalnız iş akışı dosyası değişen gönderim yayın değildir — Slack'e sahte
+    # "güncellendi" düşmesin (KAN-334 değişikliğiyle eklendi).
+    paths-ignore: [".github/**"]
+  workflow_dispatch: # elle yeniden yayın / deneme için
+    inputs:
+      slack:
+        description: "Slack #date'e yayın notu yazılsın mı (deneme yüklemesinde kapatın)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# Art arda iki push gelirse sırayla yayınlanır; son push en son yüklenir.
+concurrency:
+  group: cloudflare-yayin
+  cancel-in-progress: false
+
+env:
+  PROJE: date-stage
+  WRANGLER: wrangler@4.86.0
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    # Sırlar JOB düzeyinde tanımlanır: adım düzeyindeki env, o adımın KENDİ if koşulunda
+    # görünmez (GitHub Actions kuralı) — koşul hep boş sanıp adımı atlardı.
+    env:
+      # Elle tetiklemede slack=false ise webhook boş geçilir → bildirim atlanır.
+      # (push olayında inputs.slack boştur; boş != false → sır kullanılır.)
+      SLACK_WEBHOOK_URL: ${{ inputs.slack != false && secrets.SLACK_WEBHOOK_URL || '' }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Cloudflare Pages'e yükle
+        id: yukle
+        # Yükleme düşse de Slack'e "hata" satırıyla haber gider; iş en sonda kırmızı biter.
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID tanımlı değil — yükleme yapılamaz."
+            exit 1
+          fi
+          # Yayın klasörü: deponun tamamı (maketler dahil), git ve iş akışı dosyaları hariç.
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -a --exclude .git --exclude .github ./ "$RUNNER_TEMP/site/"
+
+          # Proje yoksa aç (varsa komut hata verir, yok sayılır).
+          npx --yes "$WRANGLER" pages project create "$PROJE" --production-branch=main \
+            >/dev/null 2>&1 || true
+
+          npx --yes "$WRANGLER" pages deploy "$RUNNER_TEMP/site" \
+            --project-name="$PROJE" --branch=main \
+            --commit-hash="$GITHUB_SHA" \
+            --commit-message="$(git log -1 --pretty=%s | cut -c1-300)" \
+            --commit-dirty=true
+
+      - name: Üretim adresini öğren
+        id: adres
+        if: ${{ always() }}
+        run: |
+          # Proje adı başkasınca alınmışsa Cloudflare alt alana ek koyar (date-stage-xyz);
+          # adres bu yüzden sabit yazılmaz, API'den okunur.
+          alan=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJE" \
+            2>/dev/null | jq -r '.result.subdomain // empty' || true)
+          echo "url=https://${alan:-$PROJE.pages.dev}/" >> "$GITHUB_OUTPUT"
+          echo "Yayın adresi: https://${alan:-$PROJE.pages.dev}/"
+
+      - name: Slack'e yaz
+        if: ${{ always() && env.SLACK_WEBHOOK_URL != '' }}
+        env:
+          SONUC: ${{ steps.yukle.outcome }}
+          URL: ${{ steps.adres.outputs.url }}
+        run: |
+          set -euo pipefail
+          baslik=$(git log -1 --pretty=%s)
+          # KAN-334: her madde " — Nerede: Modül n Ad · Adım x/y" taşır (yayın notu denetimden
+          # geçer). Konum ayrı satıra, 📍 ile ve italik alınır — PM nerede deneyeceğini görür.
+          # Boş satırlar KORUNUR (art arda olanlar teke iner): ayrıntılı notta bölümler Slack'te
+          # ayrı paragraf görünsün (ürün sahibi 2026-11-23: notlar daha anlaşılır ve ayrıntılı).
+          govde=$(git log -1 --pretty=%b | sed '/^Co-Authored-By:/d' | cat -s \
+            | perl -pe 's/ — Nerede: (.*)$/\n      📍 _$1_/')
+          # Ay adı koşucunun yerel ayarına göre İNGİLİZCE gelir; sayısal biçim
+          # dilden bağımsız ve PM için okunaklıdır.
+          tarih=$(TZ=Europe/Istanbul date '+%d.%m.%Y %H:%M')
+          kisa_sha=$(git rev-parse --short HEAD)
+          # Slack'te bir bölüm (section) en çok 3000 karakter alır; uzun not tek bölümde
+          # gönderilince 400 invalid_blocks dönüyordu (2026-11-05). Gövde SATIR sınırından
+          # ~2800 karakterlik parçalara bölünür, her parça ayrı bölüm olur.
+          printf '%s' "$govde" | perl -CS -ne '
+            BEGIN { $p = "" }
+            if (length($p) + length($_) > 2800 && length($p) > 0) { print $p, "\x1e"; $p = "" }
+            $p .= $_;
+            END { print $p }' > govde.txt
+
+          case "$SONUC" in
+            success) durum_satiri="✅ Yayın tamamlandı" ;;
+            *)       durum_satiri="⚠️ Yayın yüklenemedi — adres eski sürümde olabilir" ;;
+          esac
+
+          # Payload jq ile kurulur: tırnak/satır sonu kaçışları elle yazılmaz.
+          jq -n \
+            --arg baslik "$baslik" \
+            --rawfile govde govde.txt \
+            --arg tarih "$tarih" \
+            --arg sha "$kisa_sha" \
+            --arg durum "$durum_satiri" \
+            --arg url "$URL" \
+            '{
+              text: ("date-stage yayınlandı — " + $baslik),
+              blocks: [
+                {type: "header", text: {type: "plain_text", text: "📦 date-stage güncellendi", emoji: true}},
+                {type: "section", text: {type: "mrkdwn", text: ("*" + $baslik + "*")}},
+                ($govde | split("\u001e") | .[] | select(length > 0)
+                  | {type: "section", text: {type: "mrkdwn", text: .}}),
+                {type: "section", text: {type: "mrkdwn",
+                  text: ("<" + $url + "|🔗 Uygulamayı aç>  ·  " + $durum)}},
+                {type: "context", elements: [{type: "mrkdwn", text: ($tarih + "  ·  sürüm `" + $sha + "`")}]}
+              ]
+            }' > payload.json
+
+          kod=$(curl -sS -o yanit.txt -w '%{http_code}' \
+            -H 'Content-Type: application/json' \
+            --data @payload.json "$SLACK_WEBHOOK_URL")
+          echo "Slack yanıtı: $kod $(cat yanit.txt)"
+          [ "$kod" = "200" ]
+
+      - name: Sır yoksa bilgilendir
+        if: ${{ always() && env.SLACK_WEBHOOK_URL == '' }}
+        run: |
+          echo "Slack bildirimi atlandı (sır tanımlı değil ya da elle tetiklemede kapatıldı)."
+
+      - name: Yükleme sonucu
+        if: ${{ always() && steps.yukle.outcome != 'success' }}
+        run: |
+          echo "Cloudflare yüklemesi başarısız — yukarıdaki 'Cloudflare Pages'e yükle' adımına bakın."
+          exit 1
