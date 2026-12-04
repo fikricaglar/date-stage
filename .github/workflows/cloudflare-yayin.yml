@@ -13,6 +13,7 @@
 #   CLOUDFLARE_API_TOKEN  — izin: Account · Cloudflare Pages · Edit (yalnız bu hesap)
 #   CLOUDFLARE_ACCOUNT_ID — Cloudflare hesap kimliği (panel adresindeki uzun kimlik)
 #   SLACK_WEBHOOK_URL     — yoksa bildirim SESSİZCE atlanır, yayın etkilenmez
+# DEĞİŞKEN (Variables sekmesi): STAGE_ADRES — Slack'teki "Uygulamayı aç" linki (aşağıya bakın).
 # Cloudflare projesi (date-stage) yoksa ilk koşuda kendiliğinden açılır.
 
 name: Cloudflare yayını
@@ -99,7 +100,10 @@ jobs:
         if: ${{ always() && env.SLACK_WEBHOOK_URL != '' }}
         env:
           SONUC: ${{ steps.yukle.outcome }}
-          URL: ${{ steps.adres.outputs.url }}
+          # Slack linki: depo değişkeni STAGE_ADRES varsa o (ör. özel alan adı ya da geçişte eski
+          # GitHub Pages adresi), yoksa Cloudflare'ın pages.dev adresi. 2026-12-04: *.pages.dev
+          # Türkiye bağlantılarında alan adına göre ENGELLİ (TLS kesiliyor) — PM açamaz.
+          URL: ${{ vars.STAGE_ADRES || steps.adres.outputs.url }}
         run: |
           set -euo pipefail
           baslik=$(git log -1 --pretty=%s)
